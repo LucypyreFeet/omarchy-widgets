@@ -4,7 +4,7 @@ widget "Hololive Streams" {
     persistSources: true
     persistEverySeconds: 120
     description: "Live, recent and upcoming Hololive streams from Holodex, with talent oshi marks."
-    version: "1.0"
+    version: "1.1"
     license: "MIT"
     category: "media"
   }
@@ -88,10 +88,10 @@ widget "Hololive Streams" {
     {name: "Hyakuto Kyoko", mark: "👮📢"}
   ]
 
-  let liveStreams = live.ok == true ? (live.out ?? []).filter(v => v.channel.org == "Hololive" && !contains(lower(v.channel.name ?? ""), "holostars") && !contains(lower(v.channel.suborg ?? ""), "holostars") && (startsWith(lower(v.channel.suborg ?? ""), "ea") || startsWith(lower(v.channel.suborg ?? ""), "jp") || contains(lower(v.channel.suborg ?? ""), "english") || contains(lower(v.channel.suborg ?? ""), "indonesia") || contains(lower(v.channel.name ?? ""), "hololive-en") || contains(lower(v.channel.name ?? ""), "hololive-id"))) : []
+  let liveStreams = live.ok == true ? (live.out ?? []).filter(v => v.channel.org == "Hololive" && !contains(lower(v.channel.name ?? ""), "holostars") && !contains(lower(v.channel.suborg ?? ""), "holostars")) : []
   let currentLive = len(liveStreams) > 0 ? liveStreams[floor((rotation ?? 0) / 1800) % len(liveStreams)] : null
-  let upcomingStreams = upcoming.ok == true ? (upcoming.out ?? []).filter(v => v.channel.org == "Hololive" && !contains(lower(v.channel.name ?? ""), "holostars") && !contains(lower(v.channel.suborg ?? ""), "holostars") && (startsWith(lower(v.channel.suborg ?? ""), "ea") || startsWith(lower(v.channel.suborg ?? ""), "jp") || contains(lower(v.channel.suborg ?? ""), "english") || contains(lower(v.channel.suborg ?? ""), "indonesia") || contains(lower(v.channel.name ?? ""), "hololive-en") || contains(lower(v.channel.name ?? ""), "hololive-id"))).sortBy(v => parseTime(v.start_scheduled ?? v.available_at)) : []
-  let pastStreams = past.ok == true ? (past.out ?? []).filter(v => v.channel.org == "Hololive" && !contains(lower(v.channel.name ?? ""), "holostars") && !contains(lower(v.channel.suborg ?? ""), "holostars") && (startsWith(lower(v.channel.suborg ?? ""), "ea") || startsWith(lower(v.channel.suborg ?? ""), "jp") || contains(lower(v.channel.suborg ?? ""), "english") || contains(lower(v.channel.suborg ?? ""), "indonesia") || contains(lower(v.channel.name ?? ""), "hololive-en") || contains(lower(v.channel.name ?? ""), "hololive-id"))).sortBy(v => -parseTime(v.end_actual ?? v.available_at)) : []
+  let upcomingStreams = upcoming.ok == true ? (upcoming.out ?? []).filter(v => v.channel.org == "Hololive" && !contains(lower(v.channel.name ?? ""), "holostars") && !contains(lower(v.channel.suborg ?? ""), "holostars")).sortBy(v => parseTime(v.start_scheduled ?? v.available_at)) : []
+  let pastStreams = past.ok == true ? (past.out ?? []).filter(v => v.channel.org == "Hololive" && !contains(lower(v.channel.name ?? ""), "holostars") && !contains(lower(v.channel.suborg ?? ""), "holostars")).sortBy(v => -parseTime(v.end_actual ?? v.available_at)) : []
 
   component StreamRow(item, kind) {
     let isPast = startsWith(kind, "past")
