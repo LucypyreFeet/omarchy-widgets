@@ -19,36 +19,36 @@ widget "Hololive Streams" {
   source rotation = clock every 30m
 
   let talents = [
-    {name: "Tokino Sora", mark: "🐻💿"},
-    {name: "Roboco", mark: "🤖"},
-    {name: "Sakura Miko", mark: "🌸"},
-    {name: "AZKi", mark: "⚒️"},
-    {name: "Hoshimachi Suisei", mark: "☄️"},
-    {name: "Shirakami Fubuki", mark: "🌽"},
-    {name: "Natsuiro Matsuri", mark: "🏮"},
-    {name: "Aki Rosenthal", mark: "🌺"},
-    {name: "Akai Haato", mark: "❤️"},
-    {name: "Nakiri Ayame", mark: "😈"},
-    {name: "Yuzuki Choco", mark: "💋"},
-    {name: "Oozora Subaru", mark: "🚑"},
-    {name: "Ookami Mio", mark: "🌲"},
-    {name: "Nekomata Okayu", mark: "🍙"},
-    {name: "Inugami Korone", mark: "🥐"},
-    {name: "Usada Pekora", mark: "🐰"},
-    {name: "Shiranui Flare", mark: "🔥"},
-    {name: "Shirogane Noel", mark: "⚔️"},
-    {name: "Houshou Marine", mark: "🏴‍☠️"},
-    {name: "Tsunomaki Watame", mark: "🐏"},
-    {name: "Tokoyami Towa", mark: "👾"},
-    {name: "Himemori Luna", mark: "🍬"},
-    {name: "Yukihana Lamy", mark: "☃️"},
-    {name: "Momosuzu Nene", mark: "🥟"},
-    {name: "Shishiro Botan", mark: "♌"},
-    {name: "Omaru Polka", mark: "🎪"},
-    {name: "La+ Darknesss", mark: "🛸"},
-    {name: "Takane Lui", mark: "🦉"},
-    {name: "Hakui Koyori", mark: "🧪"},
-    {name: "Kazama Iroha", mark: "🍃"},
+    {name: "Tokino Sora", mark: "🐻💿", jp: true},
+    {name: "Roboco", mark: "🤖", jp: true},
+    {name: "Sakura Miko", mark: "🌸", jp: true},
+    {name: "AZKi", mark: "⚒️", jp: true},
+    {name: "Hoshimachi Suisei", mark: "☄️", jp: true},
+    {name: "Shirakami Fubuki", mark: "🌽", jp: true},
+    {name: "Natsuiro Matsuri", mark: "🏮", jp: true},
+    {name: "Aki Rosenthal", mark: "🌺", jp: true},
+    {name: "Akai Haato", mark: "❤️", jp: true},
+    {name: "Nakiri Ayame", mark: "😈", jp: true},
+    {name: "Yuzuki Choco", mark: "💋", jp: true},
+    {name: "Oozora Subaru", mark: "🚑", jp: true},
+    {name: "Ookami Mio", mark: "🌲", jp: true},
+    {name: "Nekomata Okayu", mark: "🍙", jp: true},
+    {name: "Inugami Korone", mark: "🥐", jp: true},
+    {name: "Usada Pekora", mark: "🐰", jp: true},
+    {name: "Shiranui Flare", mark: "🔥", jp: true},
+    {name: "Shirogane Noel", mark: "⚔️", jp: true},
+    {name: "Houshou Marine", mark: "🏴‍☠️", jp: true},
+    {name: "Tsunomaki Watame", mark: "🐏", jp: true},
+    {name: "Tokoyami Towa", mark: "👾", jp: true},
+    {name: "Himemori Luna", mark: "🍬", jp: true},
+    {name: "Yukihana Lamy", mark: "☃️", jp: true},
+    {name: "Momosuzu Nene", mark: "🥟", jp: true},
+    {name: "Shishiro Botan", mark: "♌", jp: true},
+    {name: "Omaru Polka", mark: "🎪", jp: true},
+    {name: "La+ Darknesss", mark: "🛸", jp: true},
+    {name: "Takane Lui", mark: "🦉", jp: true},
+    {name: "Hakui Koyori", mark: "🧪", jp: true},
+    {name: "Kazama Iroha", mark: "🍃", jp: true},
     {name: "Ayunda Risu", mark: "🐿️"},
     {name: "Moona Hoshinova", mark: "🔮"},
     {name: "Airani Iofifteen", mark: "🎨"},
@@ -73,30 +73,38 @@ widget "Hololive Streams" {
     {name: "Gigi Murin", mark: "👧"},
     {name: "Cecilia Immergreen", mark: "🍵"},
     {name: "Raora Panthera", mark: "🐱"},
-    {name: "Otonose Kanade", mark: "🎹"},
-    {name: "Ichijou Ririka", mark: "🌃"},
-    {name: "Juufuutei Raden", mark: "🎭"},
-    {name: "Todoroki Hajime", mark: "🐧"},
-    {name: "Isaki Riona", mark: "🎤👑"},
-    {name: "Koganei Niko", mark: "☺️🐅"},
-    {name: "Mizumiya Su", mark: "💬🔁💙"},
-    {name: "Rindo Chihaya", mark: "🎧🔧"},
-    {name: "Kikirara Vivi", mark: "💅✨"},
-    {name: "Achichi Mela", mark: "🧯"},
-    {name: "Sorashina Sopia", mark: "📡"},
-    {name: "Suzuna Tsuzuri", mark: "🐐💌"},
-    {name: "Hyakuto Kyoko", mark: "👮📢"}
+    {name: "Otonose Kanade", mark: "🎹", jp: true},
+    {name: "Ichijou Ririka", mark: "🌃", jp: true},
+    {name: "Juufuutei Raden", mark: "🎭", jp: true},
+    {name: "Todoroki Hajime", mark: "🐧", jp: true},
+    {name: "Isaki Riona", mark: "🎤👑", jp: true},
+    {name: "Koganei Niko", mark: "☺️🐅", jp: true},
+    {name: "Mizumiya Su", mark: "💬🔁💙", jp: true},
+    {name: "Rindo Chihaya", mark: "🎧🔧", jp: true},
+    {name: "Kikirara Vivi", mark: "💅✨", jp: true},
+    {name: "Achichi Mela", mark: "🧯", jp: true},
+    {name: "Sorashina Sopia", mark: "📡", jp: true},
+    {name: "Suzuna Tsuzuri", mark: "🐐💌", jp: true},
+    {name: "Hyakuto Kyoko", mark: "👮📢", jp: true}
   ]
 
+  let jpNames = talents.filter(t => t.jp == true).map(t => lower(t.name))
   let liveStreams = live.ok == true ? (live.out ?? []).filter(v => v.channel.org == "Hololive" && !contains(lower(v.channel.name ?? ""), "holostars") && !contains(lower(v.channel.suborg ?? ""), "holostars")) : []
-  let currentLive = len(liveStreams) > 0 ? liveStreams[floor((rotation ?? 0) / 1800) % len(liveStreams)] : null
+  let jpLiveStreams = liveStreams.filter(v => v.channel.lang == "ja" || len(jpNames.filter(n => contains(lower(v.channel.name ?? ""), n) || contains(lower(v.channel.english_name ?? ""), n))) > 0)
+  let currentLive = len(jpLiveStreams) > 0 ? jpLiveStreams[floor((rotation ?? 0) / 1800) % len(jpLiveStreams)] : len(liveStreams) > 0 ? liveStreams[floor((rotation ?? 0) / 1800) % len(liveStreams)] : null
   let upcomingStreams = upcoming.ok == true ? (upcoming.out ?? []).filter(v => v.channel.org == "Hololive" && !contains(lower(v.channel.name ?? ""), "holostars") && !contains(lower(v.channel.suborg ?? ""), "holostars")).sortBy(v => parseTime(v.start_scheduled ?? v.available_at)) : []
+  let jpUpcomingStreams = upcomingStreams.filter(v => v.channel.lang == "ja" || len(jpNames.filter(n => contains(lower(v.channel.name ?? ""), n) || contains(lower(v.channel.english_name ?? ""), n))) > 0)
   let pastStreams = past.ok == true ? (past.out ?? []).filter(v => v.channel.org == "Hololive" && !contains(lower(v.channel.name ?? ""), "holostars") && !contains(lower(v.channel.suborg ?? ""), "holostars")).sortBy(v => -parseTime(v.end_actual ?? v.available_at)) : []
+  let jpPastStreams = pastStreams.filter(v => v.channel.lang == "ja" || len(jpNames.filter(n => contains(lower(v.channel.name ?? ""), n) || contains(lower(v.channel.english_name ?? ""), n))) > 0)
+  let currentPast = len(pastStreams) > 0 ? (len(jpLiveStreams) == 0 && len(jpPastStreams) > 0 ? first(jpPastStreams) : first(pastStreams)) : null
+  let currentPast2 = len(pastStreams) > 1 ? (pastStreams[1].id == currentPast.id ? first(pastStreams) : pastStreams[1]) : null
+  let currentUpcoming = len(upcomingStreams) > 0 ? (len(jpLiveStreams) == 0 && len(jpPastStreams) == 0 && len(jpUpcomingStreams) > 0 ? first(jpUpcomingStreams) : first(upcomingStreams)) : null
 
   component StreamRow(item, kind) {
     let isPast = startsWith(kind, "past")
     let streamTime = isPast ? parseTime(item.end_actual ?? item.available_at) : parseTime(item.start_scheduled ?? item.available_at)
-    let talent = first(talents.filter(t => contains(lower(item.channel.name ?? ""), lower(t.name))))
+    let talent = first(talents.filter(t => contains(lower(item.channel.name ?? ""), lower(t.name)) || contains(lower(item.channel.english_name ?? ""), lower(t.name))))
+    let isJapanese = item.channel.lang == "ja" || (talent != null && talent.jp == true)
     let oshiMark = talent == null ? "" : talent.mark
     Row {
       gap: 7
@@ -119,7 +127,7 @@ widget "Hololive Streams" {
       Column {
         weight: 1
         Text {
-          text: kind == "live" ? "LIVE" : isPast ? (kind == "past" ? "LAST STREAM" : "PREVIOUS STREAM") : (kind == "upcoming" ? "UP NEXT" : "LATER")
+          text: isJapanese ? (kind == "live" ? "JP · LIVE" : isPast ? (kind == "past" ? "JP · LAST STREAM" : "JP · PREVIOUS STREAM") : (kind == "upcoming" ? "JP · UP NEXT" : "JP · LATER")) : (kind == "live" ? "LIVE" : isPast ? (kind == "past" ? "LAST STREAM" : "PREVIOUS STREAM") : (kind == "upcoming" ? "UP NEXT" : "LATER"))
           style: small
           color: bright_foreground
           maxLines: 1
@@ -169,29 +177,29 @@ widget "Hololive Streams" {
       } else {
         if len(liveStreams) > 0 {
           if len(pastStreams) > 0 {
-            StreamRow { item: first(pastStreams); kind: "past" }
+            StreamRow { item: currentPast; kind: "past" }
             Box { fill: width; height: 1; background: border }
           }
           StreamRow { item: currentLive; kind: "live" }
           if len(upcomingStreams) > 0 {
             Box { fill: width; height: 1; background: border }
-            StreamRow { item: first(upcomingStreams); kind: "upcoming" }
+            StreamRow { item: currentUpcoming; kind: "upcoming" }
           }
         } else {
           if len(pastStreams) > 0 {
-            StreamRow { item: first(pastStreams); kind: "past" }
+            StreamRow { item: currentPast; kind: "past" }
             if len(pastStreams) > 1 || len(upcomingStreams) > 0 {
               Box { fill: width; height: 1; background: border }
             }
           }
           if len(pastStreams) > 1 {
-            StreamRow { item: pastStreams[1]; kind: "past2" }
+            StreamRow { item: currentPast2; kind: "past2" }
             if len(upcomingStreams) > 0 {
               Box { fill: width; height: 1; background: border }
             }
           }
           if len(upcomingStreams) > 0 {
-            StreamRow { item: first(upcomingStreams); kind: "upcoming" }
+            StreamRow { item: currentUpcoming; kind: "upcoming" }
           }
         }
       }
