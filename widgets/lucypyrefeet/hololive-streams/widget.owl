@@ -49,30 +49,30 @@ widget "Hololive Streams" {
     {name: "Takane Lui", mark: "🦉", jp: true},
     {name: "Hakui Koyori", mark: "🧪", jp: true},
     {name: "Kazama Iroha", mark: "🍃", jp: true},
-    {name: "Ayunda Risu", mark: "🐿️"},
-    {name: "Moona Hoshinova", mark: "🔮"},
-    {name: "Airani Iofifteen", mark: "🎨"},
-    {name: "Kureiji Ollie", mark: "🧟"},
-    {name: "Anya Melfissa", mark: "🍂"},
-    {name: "Pavolia Reine", mark: "🦚"},
-    {name: "Vestia Zeta", mark: "📜"},
-    {name: "Kaela Kovalskia", mark: "🔨"},
-    {name: "Kobo Kanaeru", mark: "☔"},
-    {name: "Mori Calliope", mark: "💀"},
-    {name: "Takanashi Kiara", mark: "🐔"},
-    {name: "Ninomae Ina'nis", mark: "🐙"},
-    {name: "IRyS", mark: "🎼"},
-    {name: "Ouro Kronii", mark: "⏳"},
-    {name: "Hakos Baelz", mark: "🎲"},
-    {name: "Shiori Novella", mark: "📜"},
-    {name: "Koseki Bijou", mark: "🗿"},
-    {name: "Nerissa Ravencroft", mark: "🎹"},
-    {name: "Fuwawa Abyssgard", mark: "🐾"},
-    {name: "Mococo Abyssgard", mark: "🐾"},
-    {name: "Elizabeth Rose Bloodflame", mark: "💄"},
-    {name: "Gigi Murin", mark: "👧"},
-    {name: "Cecilia Immergreen", mark: "🍵"},
-    {name: "Raora Panthera", mark: "🐱"},
+    {name: "Ayunda Risu", mark: "🐿️", id: true},
+    {name: "Moona Hoshinova", mark: "🔮", id: true},
+    {name: "Airani Iofifteen", mark: "🎨", id: true},
+    {name: "Kureiji Ollie", mark: "🧟", id: true},
+    {name: "Anya Melfissa", mark: "🍂", id: true},
+    {name: "Pavolia Reine", mark: "🦚", id: true},
+    {name: "Vestia Zeta", mark: "📜", id: true},
+    {name: "Kaela Kovalskia", mark: "🔨", id: true},
+    {name: "Kobo Kanaeru", mark: "☔", id: true},
+    {name: "Mori Calliope", mark: "💀", en: true},
+    {name: "Takanashi Kiara", mark: "🐔", en: true},
+    {name: "Ninomae Ina'nis", mark: "🐙", en: true},
+    {name: "IRyS", mark: "🎼", en: true},
+    {name: "Ouro Kronii", mark: "⏳", en: true},
+    {name: "Hakos Baelz", mark: "🎲", en: true},
+    {name: "Shiori Novella", mark: "📜", en: true},
+    {name: "Koseki Bijou", mark: "🗿", en: true},
+    {name: "Nerissa Ravencroft", mark: "🎹", en: true},
+    {name: "Fuwawa Abyssgard", mark: "🐾", en: true},
+    {name: "Mococo Abyssgard", mark: "🐾", en: true},
+    {name: "Elizabeth Rose Bloodflame", mark: "💄", en: true},
+    {name: "Gigi Murin", mark: "👧", en: true},
+    {name: "Cecilia Immergreen", mark: "🍵", en: true},
+    {name: "Raora Panthera", mark: "🐱", en: true},
     {name: "Otonose Kanade", mark: "🎹", jp: true},
     {name: "Ichijou Ririka", mark: "🌃", jp: true},
     {name: "Juufuutei Raden", mark: "🎭", jp: true},
@@ -89,23 +89,33 @@ widget "Hololive Streams" {
   ]
 
   let jpNames = talents.filter(t => t.jp == true).map(t => lower(t.name))
+  let idNames = talents.filter(t => t.id == true).map(t => lower(t.name))
+  let enNames = talents.filter(t => t.en == true).map(t => lower(t.name))
   let liveStreams = live.ok == true ? (live.out ?? []).filter(v => v.channel.org == "Hololive" && !contains(lower(v.channel.name ?? ""), "holostars") && !contains(lower(v.channel.suborg ?? ""), "holostars")) : []
   let jpLiveStreams = liveStreams.filter(v => v.channel.lang == "ja" || len(jpNames.filter(n => contains(lower(v.channel.name ?? ""), n) || contains(lower(v.channel.english_name ?? ""), n))) > 0)
-  let currentLive = len(jpLiveStreams) > 0 ? jpLiveStreams[floor((rotation ?? 0) / 1800) % len(jpLiveStreams)] : len(liveStreams) > 0 ? liveStreams[floor((rotation ?? 0) / 1800) % len(liveStreams)] : null
+  let idLiveStreams = liveStreams.filter(v => v.channel.lang == "id" || len(idNames.filter(n => contains(lower(v.channel.name ?? ""), n) || contains(lower(v.channel.english_name ?? ""), n))) > 0)
+  let enLiveStreams = liveStreams.filter(v => v.channel.lang == "en" || len(enNames.filter(n => contains(lower(v.channel.name ?? ""), n) || contains(lower(v.channel.english_name ?? ""), n))) > 0)
   let upcomingStreams = upcoming.ok == true ? (upcoming.out ?? []).filter(v => v.channel.org == "Hololive" && !contains(lower(v.channel.name ?? ""), "holostars") && !contains(lower(v.channel.suborg ?? ""), "holostars")).sortBy(v => parseTime(v.start_scheduled ?? v.available_at)) : []
   let jpUpcomingStreams = upcomingStreams.filter(v => v.channel.lang == "ja" || len(jpNames.filter(n => contains(lower(v.channel.name ?? ""), n) || contains(lower(v.channel.english_name ?? ""), n))) > 0)
+  let idUpcomingStreams = upcomingStreams.filter(v => v.channel.lang == "id" || len(idNames.filter(n => contains(lower(v.channel.name ?? ""), n) || contains(lower(v.channel.english_name ?? ""), n))) > 0)
+  let enUpcomingStreams = upcomingStreams.filter(v => v.channel.lang == "en" || len(enNames.filter(n => contains(lower(v.channel.name ?? ""), n) || contains(lower(v.channel.english_name ?? ""), n))) > 0)
   let pastStreams = past.ok == true ? (past.out ?? []).filter(v => v.channel.org == "Hololive" && !contains(lower(v.channel.name ?? ""), "holostars") && !contains(lower(v.channel.suborg ?? ""), "holostars")).sortBy(v => -parseTime(v.end_actual ?? v.available_at)) : []
   let jpPastStreams = pastStreams.filter(v => v.channel.lang == "ja" || len(jpNames.filter(n => contains(lower(v.channel.name ?? ""), n) || contains(lower(v.channel.english_name ?? ""), n))) > 0)
-  let currentPast = len(pastStreams) > 0 ? (len(jpLiveStreams) == 0 && len(jpPastStreams) > 0 ? first(jpPastStreams) : first(pastStreams)) : null
-  let currentPast2 = len(pastStreams) > 1 ? (pastStreams[1].id == currentPast.id ? first(pastStreams) : pastStreams[1]) : null
-  let currentUpcoming = len(upcomingStreams) > 0 ? (len(jpLiveStreams) == 0 && len(jpPastStreams) == 0 && len(jpUpcomingStreams) > 0 ? first(jpUpcomingStreams) : first(upcomingStreams)) : null
+  let idPastStreams = pastStreams.filter(v => v.channel.lang == "id" || len(idNames.filter(n => contains(lower(v.channel.name ?? ""), n) || contains(lower(v.channel.english_name ?? ""), n))) > 0)
+  let enPastStreams = pastStreams.filter(v => v.channel.lang == "en" || len(enNames.filter(n => contains(lower(v.channel.name ?? ""), n) || contains(lower(v.channel.english_name ?? ""), n))) > 0)
+  let jpStream = len(jpLiveStreams) > 0 ? jpLiveStreams[floor((rotation ?? 0) / 1800) % len(jpLiveStreams)] : len(jpUpcomingStreams) > 0 ? first(jpUpcomingStreams) : len(jpPastStreams) > 0 ? first(jpPastStreams) : null
+  let jpKind = len(jpLiveStreams) > 0 ? "live" : len(jpUpcomingStreams) > 0 ? "upcoming" : "past"
+  let idStream = len(idLiveStreams) > 0 ? idLiveStreams[floor((rotation ?? 0) / 1800) % len(idLiveStreams)] : len(idUpcomingStreams) > 0 ? first(idUpcomingStreams) : len(idPastStreams) > 0 ? first(idPastStreams) : null
+  let idKind = len(idLiveStreams) > 0 ? "live" : len(idUpcomingStreams) > 0 ? "upcoming" : "past"
+  let enStream = len(enLiveStreams) > 0 ? enLiveStreams[floor((rotation ?? 0) / 1800) % len(enLiveStreams)] : len(enUpcomingStreams) > 0 ? first(enUpcomingStreams) : len(enPastStreams) > 0 ? first(enPastStreams) : null
+  let enKind = len(enLiveStreams) > 0 ? "live" : len(enUpcomingStreams) > 0 ? "upcoming" : "past"
 
-  component StreamRow(item, kind) {
+  component StreamRow(item, kind, region) {
     let isPast = startsWith(kind, "past")
     let streamTime = isPast ? parseTime(item.end_actual ?? item.available_at) : parseTime(item.start_scheduled ?? item.available_at)
     let talent = first(talents.filter(t => contains(lower(item.channel.name ?? ""), lower(t.name)) || contains(lower(item.channel.english_name ?? ""), lower(t.name))))
-    let isJapanese = item.channel.lang == "ja" || (talent != null && talent.jp == true)
     let oshiMark = talent == null ? "" : talent.mark
+    let status = kind == "live" ? "LIVE" : kind == "past" ? "LAST STREAM" : "UP NEXT"
     Row {
       gap: 7
       align: top
@@ -127,7 +137,7 @@ widget "Hololive Streams" {
       Column {
         weight: 1
         Text {
-          text: isJapanese ? (kind == "live" ? "JP · LIVE" : isPast ? (kind == "past" ? "JP · LAST STREAM" : "JP · PREVIOUS STREAM") : (kind == "upcoming" ? "JP · UP NEXT" : "JP · LATER")) : (kind == "live" ? "LIVE" : isPast ? (kind == "past" ? "LAST STREAM" : "PREVIOUS STREAM") : (kind == "upcoming" ? "UP NEXT" : "LATER"))
+          text: "${region} · ${status}"
           style: small
           color: bright_foreground
           maxLines: 1
@@ -175,32 +185,20 @@ widget "Hololive Streams" {
       } else if live.ok != true || upcoming.ok != true || past.ok != true {
         Text { text: "Loading Hololive streams…"; style: muted; color: bright_foreground }
       } else {
-        if len(liveStreams) > 0 {
-          if len(pastStreams) > 0 {
-            StreamRow { item: currentPast; kind: "past" }
+        if jpStream != null {
+          StreamRow { item: jpStream; kind: jpKind; region: "JP" }
+        }
+        if idStream != null {
+          if jpStream != null {
             Box { fill: width; height: 1; background: border }
           }
-          StreamRow { item: currentLive; kind: "live" }
-          if len(upcomingStreams) > 0 {
+          StreamRow { item: idStream; kind: idKind; region: "ID" }
+        }
+        if enStream != null {
+          if jpStream != null || idStream != null {
             Box { fill: width; height: 1; background: border }
-            StreamRow { item: currentUpcoming; kind: "upcoming" }
           }
-        } else {
-          if len(pastStreams) > 0 {
-            StreamRow { item: currentPast; kind: "past" }
-            if len(pastStreams) > 1 || len(upcomingStreams) > 0 {
-              Box { fill: width; height: 1; background: border }
-            }
-          }
-          if len(pastStreams) > 1 {
-            StreamRow { item: currentPast2; kind: "past2" }
-            if len(upcomingStreams) > 0 {
-              Box { fill: width; height: 1; background: border }
-            }
-          }
-          if len(upcomingStreams) > 0 {
-            StreamRow { item: currentUpcoming; kind: "upcoming" }
-          }
+          StreamRow { item: enStream; kind: enKind; region: "EN" }
         }
       }
     }
